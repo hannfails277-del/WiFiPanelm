@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free WiFi Unlocker · BY Gan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            padding: 20px;
+        }
+
+        .unlocker-card {
+            background: #ffffff;
+            border-radius: 64px 64px 40px 40px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.06), 0 10px 30px rgba(0, 0, 0, 0.02);
+            padding: 44px 32px 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid #eeeeee;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blue-glow {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle at center, rgba(30, 100, 255, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .blue-glow-ring {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 140px;
+            border: 1px solid rgba(30, 100, 255, 0.06);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .blue-glow-ring-2 {
+            position: absolute;
+            top: 0px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 100px;
+            border: 1px solid rgba(30, 100, 255, 0.04);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wifi-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .wifi-icon {
+            width: 52px;
+            height: 52px;
+            position: relative;
+        }
+
+        .wifi-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .wifi-icon .ring {
+            fill: none;
+            stroke: #000000;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .wifi-icon .ring-glow {
+            fill: none;
+            stroke: #1a6aff;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .wifi-icon .ring-subtle {
+            fill: none;
+            stroke: #1a6aff;
+            stroke-width: 1.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            opacity: 0.08;
+        }
+
+        .wifi-logo h1 {
+            font-weight: 700;
+            font-size: 2.3rem;
+            letter-spacing: -0.5px;
+            color: #000000;
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        .wifi-logo h1 span {
+            color: #1a6aff;
+        }
+
+        .sub-by {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: -2px;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sub-by .label {
+            font-weight: 500;
+            color: #666666;
+            font-size: 0.9rem;
+        }
+
+        .badge {
+            padding: 5px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.3px;
+            border: 1px solid #e0e0e0;
+            background: #f5f7fa;
+            color: #222222;
+        }
+
+        .badge-dark {
+            background: #111111;
+            color: #ffffff;
+            border-color: #111111;
+        }
+
+        .badge-blue {
+            background: #e8f0ff;
+            color: #1a4f8a;
+            border-color: #c5d9f5;
+        }
+
+        .badge-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge-wrapper .pill {
+            padding: 5px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            background: #f5f7fa;
+            border: 1px solid #e8e8e8;
+            color: #333333;
+            letter-spacing: 0.2px;
+        }
+
+        .pin-input-wrap {
+            background: #f8f9fc;
+            border-radius: 80px;
+            padding: 4px 4px 4px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 2px solid #e0e4ed;
+            transition: 0.25s;
+            margin: 16px 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pin-input-wrap:focus-within {
+            border-color: #1a6aff;
+            box-shadow: 0 0 0 4px rgba(26, 106, 255, 0.08);
+        }
+
+        .pin-input-wrap input {
+            border: none;
+            outline: none;
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: 10px;
+            background: transparent;
+            width: 100%;
+            padding: 12px 0;
+            color: #000000;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .pin-input-wrap input::placeholder {
+            letter-spacing: 4px;
+            font-weight: 400;
+            color: #b0b8c8;
+            font-size: 0.95rem;
+        }
+
+        .pin-input-wrap .key-icon {
+            padding-right: 20px;
+            color: #8899b0;
+            font-weight: 300;
+            font-size: 1rem;
+            font-family: monospace;
+        }
+
+        .unlock-btn {
+            background: #000000;
+            border: none;
+            padding: 16px 38px;
+            border-radius: 80px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255,255,255,0.05);
+            margin-top: 6px;
+            letter-spacing: 0.3px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .unlock-btn:hover {
+            background: #1a1a1a;
+            transform: scale(1.02);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .unlock-btn:active {
+            transform: scale(0.96);
+        }
+
+        .unlock-btn .bolt-icon {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+        }
+
+        .unlock-btn .bolt-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: white;
+        }
+
+        .status-msg {
+            margin-top: 24px;
+            font-weight: 600;
+            color: #333333;
+            min-height: 36px;
+            font-size: 0.9rem;
+            background: #f5f7fa;
+            padding: 12px 24px;
+            border-radius: 60px;
+            display: inline-block;
+            transition: 0.3s;
+            border: 1px solid #e8e8e8;
+            width: auto;
+            min-width: 200px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .status-msg.success {
+            background: #e6f5ee;
+            color: #0a4d2a;
+            border-color: #b8dec8;
+        }
+
+        .status-msg.error {
+            background: #fce8e8;
+            color: #842029;
+            border-color: #f5c2c2;
+        }
+
+        .random-key-btn {
+            background: #f5f7fa;
+            border: 1.5px dashed #c0c8d8;
+            padding: 8px 24px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #333333;
+            cursor: pointer;
+            transition: 0.25s;
+            margin-top: 12px;
+            letter-spacing: 0.3px;
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .random-key-btn .icon-refresh {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+        }
+
+        .random-key-btn .icon-refresh svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: #333333;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .random-key-btn:hover {
+            background: #000000;
+            color: white;
+            border-color: #000000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .random-key-btn:hover .icon-refresh svg {
+            stroke: white;
+        }
+
+        .visual-hint {
+            margin-top: 28px;
+            font-size: 0.7rem;
+            color: #777777;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-top: 1px solid #eeeeee;
+            padding-top: 22px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .visual-hint .hint-pill {
+            background: #f5f7fa;
+            padding: 5px 16px;
+            border-radius: 40px;
+            font-weight: 500;
+            border: 1px solid #e8e8e8;
+            color: #555555;
+        }
+
+        .visual-hint .hint-pill .hint-icon {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            margin-right: 4px;
+            vertical-align: middle;
+        }
+
+        .visual-hint .hint-pill .hint-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: #777777;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .gan-water {
+            font-weight: 700;
+            color: #000000;
+            opacity: 0.15;
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            margin-top: 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .gan-water .water-icon {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            margin-right: 4px;
+            vertical-align: middle;
+        }
+
+        .gan-water .water-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: #000000;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        canvas {
+            display: block;
+            margin: 18px auto 4px;
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            border-radius: 30px;
+            background: #fafcff;
+            padding: 4px 0;
+            border: 1px solid #f0f0f0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .connected-glow {
+            box-shadow: 0 0 0 6px rgba(0, 160, 80, 0.06), 0 30px 80px rgba(0, 160, 80, 0.08) !important;
+            border-color: rgba(0, 160, 80, 0.15) !important;
+        }
+
+        @keyframes pulse-wifi {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
+
+        .wifi-pulse .wifi-icon {
+            animation: pulse-wifi 2.5s infinite ease-in-out;
+        }
+
+        .connected .wifi-pulse .wifi-icon {
+            animation: none;
+        }
+
+        .connected .ring-glow {
+            opacity: 1 !important;
+            animation: glow-pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        .wifi-icon .dot {
+            fill: #000000;
+        }
+
+        .connected .wifi-icon .dot {
+            fill: #00a86b;
+        }
+
+        .connected .blue-glow {
+            background: radial-gradient(circle at center, rgba(0, 180, 80, 0.10) 0%, transparent 70%);
+        }
+    </style>
+</head>
+<body>
+
+<div class="unlocker-card" id="unlockCard">
+    <div class="blue-glow"></div>
+    <div class="blue-glow-ring"></div>
+    <div class="blue-glow-ring-2"></div>
+
+    <div class="wifi-logo wifi-pulse">
+        <div class="wifi-icon">
+            <svg viewBox="0 0 60 60" fill="none">
+                <circle cx="30" cy="44" r="4" class="dot" />
+                <path d="M12 28a18 18 0 0 1 36 0" class="ring" />
+                <path d="M18 34a12 12 0 0 1 24 0" class="ring" />
+                <path d="M24 40a6 6 0 0 1 12 0" class="ring" />
+                <path d="M12 28a18 18 0 0 1 36 0" class="ring-glow" />
+                <path d="M18 34a12 12 0 0 1 24 0" class="ring-glow" />
+                <path d="M24 40a6 6 0 0 1 12 0" class="ring-glow" />
+                <path d="M8 24a22 22 0 0 1 44 0" class="ring-subtle" />
+            </svg>
+        </div>
+        <h1>Free <span>WiFi</span></h1>
+    </div>
+
+    <div class="sub-by">
+        <span class="label">by</span>
+        <span class="badge badge-dark">Gan</span>
+        <span class="badge badge-blue">Petik</span>
+        <span class="badge">Gigs</span>
+        <span class="badge">Xyren</span>
+    </div>
+
+    <div class="badge-wrapper">
+        <span class="pill">overclock ready</span>
+        <span class="pill">6-digit key</span>
+        <span class="pill">secure link</span>
+    </div>
+
+    <div class="pin-input-wrap">
+        <input type="password" id="pinInput" maxlength="6" placeholder="6-digit key" inputmode="numeric" pattern="[0-9]*" autofocus>
+        <span class="key-icon">#</span>
+    </div>
+
+    <button class="unlock-btn" id="unlockBtn">
+        <span class="bolt-icon">
+            <svg viewBox="0 0 24 24">
+                <polygon points="13,2 4,14 12,14 11,22 20,10 12,10" />
+            </svg>
+        </span>
+        Unlock WiFi
+    </button>
+
+    <button class="random-key-btn" id="randomKeyBtn">
+        <span class="icon-refresh">
+            <svg viewBox="0 0 24 24">
+                <path d="M1 4v6h6" />
+                <path d="M23 20v-6h-6" />
+                <path d="M20.49 9A9 9 0 0 0 5.64 5.64" />
+                <path d="M3.51 15A9 9 0 0 0 18.36 18.36" />
+            </svg>
+        </span>
+        Generate New Key
+    </button>
+
+    <div id="statusMsg" class="status-msg">Enter 6-digit key</div>
+
+    <canvas id="sigCanvas" width="220" height="44"></canvas>
+
+    <div class="visual-hint">
+        <span class="hint-pill">
+            <span class="hint-icon">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+            </span>
+            key: 6 digits
+        </span>
+        <span class="hint-pill">
+            <span class="hint-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+            </span>
+            by Gan & Petik
+        </span>
+        <span class="hint-pill">
+            <span class="hint-icon">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 6v6l4 2" />
+                </svg>
+            </span>
+            cvAI4
+        </span>
+    </div>
+    <div class="gan-water">
+        <span class="water-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                <path d="M2 17l10 5 10-5" />
+                <path d="M2 12l10 5 10-5" />
+            </svg>
+        </span>
+        free wifi unlock · visual sync
+        <span class="water-icon" style="margin-left:4px;">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                <path d="M2 17l10 5 10-5" />
+                <path d="M2 12l10 5 10-5" />
+            </svg>
+        </span>
+    </div>
+</div>
+
+<script>
+    (function(){
+        let SECRET_PIN = "202466";
+
+        const pinInput = document.getElementById('pinInput');
+        const unlockBtn = document.getElementById('unlockBtn');
+        const statusMsg = document.getElementById('statusMsg');
+        const randomKeyBtn = document.getElementById('randomKeyBtn');
+        const unlockCard = document.getElementById('unlockCard');
+
+        const canvas = document.getElementById('sigCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function drawSignature(color = '#111111') {
+            ctx.clearRect(0, 0, 220, 44);
+            ctx.beginPath();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.8;
+            ctx.moveTo(0, 22);
+            for (let x = 0; x <= 220; x+=2) {
+                const y = 22 + 7 * Math.sin(x / 11 + 0.5) + 5 * Math.sin(x / 6 + 1.1) - 3 * Math.sin(x / 20 + 2.3);
+                ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            ctx.fillStyle = color;
+            for (let i = 0; i < 30; i++) {
+                const x = 8 + i * 7 + Math.sin(i)*2.5;
+                const y = 18 + 5 * Math.sin(i * 0.8 + 0.3);
+                ctx.beginPath();
+                ctx.arc(x, y, 1.2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.font = '7px monospace';
+            ctx.fillStyle = color;
+            ctx.globalAlpha = 0.2;
+            ctx.fillText('· cvAI4 · by Gan & Petik', 45, 38);
+            ctx.globalAlpha = 1.0;
+        }
+        drawSignature('#111111');
+
+        function generateRandomPin() {
+            let pin = '';
+            for (let i = 0; i < 6; i++) {
+                pin += Math.floor(Math.random() * 10);
+            }
+            return pin;
+        }
+
+        function setNewRandomPin() {
+            const newPin = generateRandomPin();
+            SECRET_PIN = newPin;
+            statusMsg.textContent = 'New key: ' + SECRET_PIN + ' (try unlock!)';
+            statusMsg.className = 'status-msg';
+            pinInput.value = '';
+            pinInput.focus();
+            drawSignature('#1a4f8a');
+            unlockCard.classList.remove('connected-glow', 'connected');
+            window.__cvAI4_vault.pin = SECRET_PIN;
+        }
+
+        randomKeyBtn.addEventListener('click', setNewRandomPin);
+
+        function attemptUnlock() {
+            const raw = pinInput.value.trim();
+            const digits = raw.replace(/\D/g, '');
+            if (digits.length !== 6) {
+                statusMsg.textContent = 'Must be 6 digits!';
+                statusMsg.className = 'status-msg error';
+                return false;
+            }
+
+            if (digits === SECRET_PIN) {
+                statusMsg.textContent = 'CONNECTED! WiFi secured · BY Gan & Petik';
+                statusMsg.className = 'status-msg success';
+                unlockCard.classList.add('connected-glow', 'connected');
+                drawSignature('#00a86b');
+                document.querySelector('.wifi-icon .dot').style.fill = '#00a86b';
+                document.querySelector('.wifi-icon .ring-glow').style.opacity = '1';
+                return true;
+            } else {
+                statusMsg.textContent = 'Wrong key! Current key: ' + SECRET_PIN;
+                statusMsg.className = 'status-msg error';
+                unlockCard.classList.remove('connected-glow', 'connected');
+                pinInput.style.transform = 'translateX(-6px)';
+                setTimeout(() => pinInput.style.transform = 'translateX(6px)', 70);
+                setTimeout(() => pinInput.style.transform = 'translateX(0)', 140);
+                drawSignature('#b04040');
+                setTimeout(() => drawSignature('#111111'), 400);
+                return false;
+            }
+        }
+
+        unlockBtn.addEventListener('click', attemptUnlock);
+
+        pinInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                attemptUnlock();
+            }
+            if (pinInput.value.length > 6) {
+                pinInput.value = pinInput.value.slice(0, 6);
+            }
+            pinInput.value = pinInput.value.replace(/\D/g, '');
+        });
+
+        pinInput.addEventListener('input', function() {
+            this.value = this.value.replace(/\D/g, '').slice(0, 6);
+            if (this.value.length === 6) {
+                statusMsg.textContent = 'Press Enter or click Unlock';
+                statusMsg.className = 'status-msg';
+            } else {
+                statusMsg.textContent = 'Enter 6-digit key';
+                statusMsg.className = 'status-msg';
+            }
+        });
+
+        pinInput.addEventListener('focus', function() {
+            if (this.value.length === 0) {
+                statusMsg.textContent = 'Enter 6-digit key';
+                statusMsg.className = 'status-msg';
+            }
+        });
+
+        window.__cvAI4_vault = {
+            pin: SECRET_PIN,
+            lastAccess: Date.now(),
+            flavor: 'by Gigs & Xyren · Gan · Petik'
+        };
+
+        console.log('cvAI4 · Free WiFi Unlocker');
+        console.log('Click "Generate New Key" to change key!');
+    })();
+</script>
+
+</body>
+</html>
